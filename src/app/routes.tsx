@@ -3,9 +3,10 @@ import { LandingPage } from './pages/LandingPage';
 import { StorePage } from './pages/Cusotmer/StorePage';
 import { CartPage } from './pages/Cusotmer/CartPage';
 import { CheckoutPage } from './pages/Cusotmer/CheckoutPage';
-import { CheckoutDetailsPage } from './pages/Cusotmer/CheckoutDetailsPage';
 import { ConfirmationPage } from './pages/Cusotmer/ConfirmationPage';
 import { RetailerPage } from './pages/Retailer/RetailerPage';
+import { RobotTrackingPage } from './pages/Cusotmer/RobotTrackingPage';
+import { RobotHandoffPage } from './pages/Cusotmer/RobotHandoffPage';
 
 export const router = createBrowserRouter([
   {
@@ -25,15 +26,19 @@ export const router = createBrowserRouter([
     Component: CheckoutPage,
   },
   {
-    path: '/checkout-details',
-    Component: CheckoutDetailsPage,
-  },
-  {
     path: '/confirmation',
     Component: ConfirmationPage,
   },
   {
     path: '/retailer',
     Component: RetailerPage,
+  },
+  {
+    path: '/robot-tracking',
+    Component: RobotTrackingPage,
+  },
+  {
+    path: '/robot-handoff',
+    Component: RobotHandoffPage,
   },
 ]);

@@ -1,9 +1,11 @@
 import { X, ChevronRight, Search } from 'lucide-react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { useCart } from '../../context/CartContext';
 
 export function ConfirmationPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isRobotDelivery = searchParams.get('delivery') === 'robot';
   const { getTotalItems, clearCart } = useCart();
 
   const handleNewOrder = () => {
@@ -162,12 +164,21 @@ export function ConfirmationPage() {
 
           {/* Start new order */}
           <section className="px-4 py-4">
-            <button
-              onClick={handleNewOrder}
-              className="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-lg transition-colors"
-            >
-              Start New Order
-            </button>
+            {isRobotDelivery ? (
+              <button
+                onClick={() => navigate('/robot-tracking')}
+                className="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-lg transition-colors"
+              >
+                Track your delivery →
+              </button>
+            ) : (
+              <button
+                onClick={handleNewOrder}
+                className="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-lg transition-colors"
+              >
+                Start New Order
+              </button>
+            )}
           </section>
         </main>
       </div>
