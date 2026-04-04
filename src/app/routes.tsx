@@ -7,6 +7,7 @@ import { ConfirmationPage } from './pages/Cusotmer/ConfirmationPage';
 import { RetailerPage } from './pages/Retailer/RetailerPage';
 import { RobotTrackingPage } from './pages/Cusotmer/RobotTrackingPage';
 import { RobotHandoffPage } from './pages/Cusotmer/RobotHandoffPage';
+import { DeliveryDetailsPage } from './pages/Cusotmer/DeliveryDetailPage';
 
 export const router = createBrowserRouter([
   {
@@ -40,5 +41,9 @@ export const router = createBrowserRouter([
   {
     path: '/robot-handoff',
     Component: RobotHandoffPage,
+  },
+  {
+    path: '/delivery-detail',
+    Component: DeliveryDetailsPage,
   },
 ]);
