@@ -46,4 +46,4 @@ export const router = createBrowserRouter([
     path: '/delivery-detail',
     Component: DeliveryDetailsPage,
   },
-]);
+], { basename: '/instacart-autonomous-delivery-prototype' });
