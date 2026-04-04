@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router';
+
 interface Props {
   onNavigate: (step: number) => void;
 }
@@ -12,6 +14,8 @@ const STATS = [
 ];
 
 export default function RetailerLoadedScreen({ onNavigate }: Props) {
+  const navigate = useNavigate();
+
   return (
     <div className="pb-8 px-4 pt-6 space-y-4">
 
@@ -50,7 +54,7 @@ export default function RetailerLoadedScreen({ onNavigate }: Props) {
 
       {/* Back to dashboard */}
       <button
-        onClick={() => onNavigate(0)}
+        onClick={() => navigate('/')}
         className="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-full text-sm transition-colors"
       >
         Back to Dashboard

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowLeft, MapPin, Camera, X } from 'lucide-react';
 import { useNavigate } from 'react-router';
 
@@ -9,6 +9,15 @@ export function RobotHandoffPage() {
   const [showCamera, setShowCamera] = useState(false);
   const [showPin, setShowPin] = useState(false);
   const [bayOpened, setBayOpened] = useState(false);
+  const [bayClosed, setBayClosed] = useState(false);
+  const [countdown, setCountdown] = useState(30);
+
+  useEffect(() => {
+    if (!bayOpened || bayClosed) return;
+    if (countdown === 0) { setBayClosed(true); return; }
+    const t = setTimeout(() => setCountdown(c => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [bayOpened, bayClosed, countdown]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -103,27 +112,44 @@ export function RobotHandoffPage() {
 
         {/* Fixed bottom CTAs */}
         <div className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-gray-200 px-4 py-4 space-y-2">
-          {bayOpened ? (
+          {bayClosed ? (
             <button
               onClick={() => navigate('/')}
               className="w-full bg-green-50 border border-green-200 text-green-700 hover:bg-green-100 py-4 rounded-full text-sm text-center font-medium transition-colors"
             >
-              ✓ Cargo bay is open — tap to finish
+              ✓ Cargo bay closed — tap to finish
             </button>
+          ) : bayOpened ? (
+            <>
+              <div className="flex items-center gap-2 bg-orange-50 border border-orange-100 rounded-xl px-4 py-3">
+                <span className="text-lg">⚠️</span>
+                <p className="text-xs text-orange-700">
+                  Cargo bay will automatically close in <strong>{countdown}s</strong>
+                </p>
+              </div>
+              <button
+                onClick={() => setBayClosed(true)}
+                className="w-full bg-gray-900 hover:bg-gray-800 text-white py-4 rounded-full text-sm transition-colors"
+              >
+                Close Cargo Bay 🔒
+              </button>
+            </>
           ) : (
-            <button
-              onClick={() => setBayOpened(true)}
-              className="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-full text-sm transition-colors"
-            >
-              Open Cargo Bay 🔓
-            </button>
+            <>
+              <button
+                onClick={() => setBayOpened(true)}
+                className="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-full text-sm transition-colors"
+              >
+                Open Cargo Bay 🔓
+              </button>
+              <button
+                onClick={() => setShowPin(true)}
+                className="w-full border border-gray-300 text-gray-700 hover:bg-gray-50 py-3.5 rounded-full text-sm transition-colors"
+              >
+                Show PIN instead
+              </button>
+            </>
           )}
-          <button
-            onClick={() => setShowPin(true)}
-            className="w-full border border-gray-300 text-gray-700 hover:bg-gray-50 py-3.5 rounded-full text-sm transition-colors"
-          >
-            Show PIN instead
-          </button>
         </div>
 
         {/* Camera modal */}

@@ -33,7 +33,7 @@ export function CheckoutPage() {
         
         <main className="pb-24">
           <DeliveryAddress
-            address="3238 Scott Boulevard, 450, Santa Clara, CA"
+            address="312 Montgomery St, Apt 2, San Francisco, CA"
             instructions={deliveryOption === 'robot' || deliveryInstruction === 'meet_at_door' ? 'Meet at the door' : 'Leave at the door'}
             onEdit={() => navigate('/delivery-detail', { state: { ...returnedState, instruction: deliveryInstruction, deliveryOption } })}
           />
