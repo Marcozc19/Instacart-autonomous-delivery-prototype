@@ -50,8 +50,8 @@ export function DeliveryDetailsPage() {
           <section className="px-4 py-5">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="text-xl font-bold text-gray-900">3238 Scott Boulevard, 450</div>
-                <div className="text-gray-500 mt-0.5">Santa Clara, CA 95054</div>
+                <div className="text-xl font-bold text-gray-900">312 Montgomery St, Apt 2</div>
+                <div className="text-gray-500 mt-0.5">San Francisco, CA 94104</div>
               </div>
               <button className="flex-shrink-0 px-5 py-2 rounded-full border border-gray-300 text-gray-900 text-sm font-medium bg-white">
                 Change
