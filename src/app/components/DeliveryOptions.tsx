@@ -29,7 +29,7 @@ export function DeliveryOptions({ selected, onSelect, hasMembership }: DeliveryO
       time: '12:15pm-12:20pm',
       price: hasMembership ? '$0.00' : '$2.99',
       icon: <Bot className="w-5 h-5" />,
-      callout: 'Meet at lobby only',
+      callout: 'Meet at the door only',
       isNew: true,
     },
     {

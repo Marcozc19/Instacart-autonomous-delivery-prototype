@@ -8,15 +8,17 @@ interface DeliveryDetailsState {
   instruction?: DeliveryInstruction;
   additionalInstructions?: string;
   phoneNumber?: string;
+  deliveryOption?: string;
 }
  
 export function DeliveryDetailsPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const incoming = (location.state ?? {}) as DeliveryDetailsState;
- 
+  const isRobot = incoming.deliveryOption === 'robot';
+
   const [instruction, setInstruction] = useState<DeliveryInstruction>(
-    incoming.instruction ?? 'leave_at_door'
+    isRobot ? 'meet_at_door' : (incoming.instruction ?? 'leave_at_door')
   );
   const [additionalInstructions, setAdditionalInstructions] = useState(
     incoming.additionalInstructions ?? ''
@@ -141,17 +143,19 @@ export function DeliveryDetailsPage() {
             <h2 className="text-xl font-bold text-gray-900 mb-4">Instructions</h2>
  
             <div className="flex gap-3 flex-wrap mb-4">
-              <button
-                onClick={() => setInstruction('leave_at_door')}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium transition-colors border ${
-                  instruction === 'leave_at_door'
-                    ? 'bg-gray-900 text-white border-gray-900'
-                    : 'bg-white text-gray-900 border-gray-300'
-                }`}
-              >
-                <DoorOpen className="w-4 h-4" />
-                Leave at the door
-              </button>
+              {!isRobot && (
+                <button
+                  onClick={() => setInstruction('leave_at_door')}
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium transition-colors border ${
+                    instruction === 'leave_at_door'
+                      ? 'bg-gray-900 text-white border-gray-900'
+                      : 'bg-white text-gray-900 border-gray-300'
+                  }`}
+                >
+                  <DoorOpen className="w-4 h-4" />
+                  Leave at the door
+                </button>
+              )}
               <button
                 onClick={() => setInstruction('meet_at_door')}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium transition-colors border ${
