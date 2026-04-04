@@ -73,7 +73,7 @@ export function CheckoutPage() {
 
         <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 max-w-md mx-auto">
           <button 
-            onClick={() => navigate('/checkout-details')}
+            onClick={() => navigate(deliveryOption === 'robot' ? '/confirmation?delivery=robot' : '/confirmation')}
             className="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-full transition-colors"
           >
             Continue
