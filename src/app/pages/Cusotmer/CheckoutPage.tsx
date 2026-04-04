@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useLocation } from 'react-router';
 import { CheckoutHeader } from '../../components/CheckoutHeader';
 import { DeliveryAddress } from '../../components/DeliveryAddress';
 import { MembershipToggle } from '../../components/MembershipToggle';
@@ -10,9 +10,12 @@ import { useCart } from '../../context/CartContext';
 
 export function CheckoutPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnedState = (location.state ?? {}) as { instruction?: string; additionalInstructions?: string; phoneNumber?: string };
   const { getTotalItems, getSubtotal } = useCart();
   const [hasMembership, setHasMembership] = useState(false);
-  const [deliveryOption, setDeliveryOption] = useState<DeliveryOptionType>('fast');
+  const [deliveryOption, setDeliveryOption] = useState<DeliveryOptionType>('robot');
+  const [deliveryInstruction, setDeliveryInstruction] = useState(returnedState.instruction ?? 'leave_at_door');
 
   const itemsTotal = getSubtotal();
   const deliveryFee = hasMembership ? 0 : 1.99;
@@ -29,10 +32,10 @@ export function CheckoutPage() {
         <CheckoutHeader onBack={() => navigate('/cart')} />
         
         <main className="pb-24">
-          <DeliveryAddress 
+          <DeliveryAddress
             address="3238 Scott Boulevard, 450, Santa Clara, CA"
-            instructions="Leave at the door • Add instructions"
-            onEdit={() => console.log('Edit address')}
+            instructions={deliveryOption === 'robot' || deliveryInstruction === 'meet_at_door' ? 'Meet at the door' : 'Leave at the door'}
+            onEdit={() => navigate('/delivery-detail', { state: { ...returnedState, instruction: deliveryInstruction, deliveryOption } })}
           />
 
           <MembershipToggle 
