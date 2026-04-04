@@ -1,6 +1,6 @@
-import { ArrowLeft, MapPin, Package, Phone, ChevronRight } from 'lucide-react';
+import { ArrowLeft, MapPin, Package, Phone, ChevronRight, X } from 'lucide-react';
 import { useNavigate } from 'react-router';
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 
 const STEPS = [
   { label: 'Order placed', done: true },
@@ -11,10 +11,39 @@ const STEPS = [
 
 export function RobotTrackingPage() {
   const navigate = useNavigate();
+  const [showNotification, setShowNotification] = useState(true);
 
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-md mx-auto min-h-screen">
+
+        {/* iOS-style notification banner */}
+        {showNotification && (
+          <div className="fixed top-3 left-0 right-0 max-w-md mx-auto px-3 z-50">
+            <div
+              className="rounded-2xl px-3 py-3 flex items-start gap-3 shadow-2xl"
+              style={{ background: 'rgba(235, 235, 240, 0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' }}
+            >
+              {/* App icon */}
+              <div className="w-10 h-10 bg-green-600 rounded-xl flex items-center justify-center text-xl flex-shrink-0 shadow-sm">
+                🤖
+              </div>
+              {/* Content */}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between mb-0.5">
+                  <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Instacart</span>
+                  <span className="text-xs text-gray-400 ml-2">now</span>
+                </div>
+                <div className="text-sm font-semibold text-gray-900 leading-snug">Your robot arrives in 2 min 🤖</div>
+                <div className="text-xs text-gray-500 mt-0.5 truncate">Head to the lobby · 312 Montgomery St</div>
+              </div>
+              {/* Dismiss */}
+              <button onClick={() => setShowNotification(false)} className="flex-shrink-0 mt-0.5">
+                <X className="w-4 h-4 text-gray-400" />
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Header */}
         <header className="sticky top-0 z-10 bg-green-700 text-white px-4 py-3 flex items-center">
@@ -34,8 +63,8 @@ export function RobotTrackingPage() {
             <span className="text-xl">🤖</span>
             <span className="font-medium">Robot is on the way</span>
           </div>
-          <div className="text-2xl font-medium mb-0.5">Arriving by 12:20 PM</div>
-          <div className="text-green-100 text-sm">About 8 min · 0.4 mi away</div>
+          <div className="text-2xl font-medium mb-0.5">Arriving by 12:18 PM</div>
+          <div className="text-green-100 text-sm">About 2 min · 0.1 mi away</div>
         </div>
 
         {/* Step progress */}
@@ -131,7 +160,7 @@ export function RobotTrackingPage() {
             <div className="flex-1">
               <div className="text-sm font-medium text-gray-900">BOT-07 · Sprouts SJ</div>
               <div className="text-xs text-gray-500 mt-0.5">Autonomous sidewalk robot</div>
-              <div className="text-xs text-green-600 mt-0.5">● Moving · 0.4 mi away</div>
+              <div className="text-xs text-green-600 mt-0.5">● Moving · 0.1 mi away</div>
             </div>
           </div>
         </div>
